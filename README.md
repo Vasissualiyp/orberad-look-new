@@ -1,5 +1,7 @@
 # orberad-look-new
 
+<img src="docs/orberad.svg" align="right" width="72" alt="The logo of Orberad">
+
 A second design for the web app of [Orberad](https://github.com/Vasissualiyp/orberad), called **Calm**: a quiet map where
 only what needs you is strongly coloured. You choose it like a theme.
 
