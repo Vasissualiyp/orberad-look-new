@@ -11,7 +11,7 @@ import pytest
 
 pytest.importorskip("playwright.sync_api")
 
-from agentctl_core.testing import browser, plugins, web
+from orberad.testing import browser, plugins, web
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -19,14 +19,14 @@ ROOT = Path(__file__).resolve().parents[2]
 CHOOSE = """(() => {
   if (sessionStorage.getItem('chosen')) return;
   sessionStorage.setItem('chosen', '1');
-  localStorage.setItem('actl.look', 'calm');
+  localStorage.setItem('orberad.look', 'calm');
 })();"""
 
 
 @contextmanager
 def served(home: Path, *more: str) -> Iterator[Any]:
     """A fixture server that loads the plugin from this tree."""
-    env = {"ACTL_HOME": str(plugins.home_with(ROOT, home))}
+    env = {"ORBERAD_HOME": str(plugins.home_with(ROOT, home))}
     serve = ("--fixture", "--seed", "0", "--clock", "manual", *more)
     with web.ServerProcess(*serve, env=env) as server:
         yield server

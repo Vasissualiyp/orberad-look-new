@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { createCyberLayer } from '../../src/actl_look_new/static/cyberlayer.js';
+import { createCyberLayer } from '../../src/orberad_look_new/static/cyberlayer.js';
 import { Element, fakeBrowser, fakeSdk } from './fake.mjs';
 
 const model = () => ({

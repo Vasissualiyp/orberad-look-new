@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import test from 'node:test';
 
-import { GRAPH, register } from '../../src/actl_look_new/static/look.js';
+import { GRAPH, register } from '../../src/orberad_look_new/static/look.js';
 import { fakeSdk } from './fake.mjs';
 
 const items = (sdk, point) => sdk.contributed.filter(([name]) => name === point).map(([, x]) => x);
@@ -61,7 +61,7 @@ test('a base without looks gets one warning and nothing that would fail', (t) =>
 
 test('no module reaches for the SDK by itself', () => {
   for (const name of ['look.js', 'cyberlayer.js', 'cyber.js', 'palette.js']) {
-    const file = new URL(`../../src/actl_look_new/static/${name}`, import.meta.url);
-    assert.doesNotMatch(readFileSync(file, 'utf8'), /@actl\/sdk|innerHTML|\.style\b/);
+    const file = new URL(`../../src/orberad_look_new/static/${name}`, import.meta.url);
+    assert.doesNotMatch(readFileSync(file, 'utf8'), /@orberad\/sdk|innerHTML|\.style\b/);
   }
 });

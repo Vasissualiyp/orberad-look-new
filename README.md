@@ -1,6 +1,6 @@
-# actl-look-new
+# orberad-look-new
 
-A second design for the web app of [agentctl-core](https://github.com/Vasissualiyp/agentctl-core), called **Calm**: a quiet map where
+A second design for the web app of [Orberad](https://github.com/Vasissualiyp/orberad), called **Calm**: a quiet map where
 only what needs you is strongly coloured. You choose it like a theme.
 
 <img src="docs/screenshots/graph-calm.png" width="800" alt="The graph in the Calm design: neutral discs, with tinted and ringed agents where one needs you">
@@ -27,43 +27,43 @@ The base design, for comparison:
 
 ## What you need
 
-- [agentctl-core](https://github.com/Vasissualiyp/agentctl-core) with plugin interface 1.12 or newer (below 2).
+- [Orberad](https://github.com/Vasissualiyp/orberad) with plugin interface 1.12 or newer (below 2).
 - No program, service or Python package. No other plugin.
 - Relative colours (`oklch(from ...)`) make the toned-down group colours exact; a browser without
   them shows the groups' own colours, still faint.
 
 ## Install
 
-1. [Install agentctl-core](https://github.com/Vasissualiyp/agentctl-core#install).
+1. [Install Orberad](https://github.com/Vasissualiyp/orberad#install).
 2. Add the plugin:
 
    ```sh
-   actl plugin add https://github.com/Vasissualiyp/actl-look-new
+   orberad plugin add https://github.com/Vasissualiyp/orberad-look-new
    ```
 
-3. Restart the server and reload the page: `actl web restart`.
+3. Restart the server and reload the page: `orberad web restart`.
 4. See that it works: in the About dialog (desktop) or the More sheet (phone), **Design** offers **Calm**.
 
 ### From a checkout
 
-Name the folder in the config file in place of `actl plugin add`, then restart the server:
+Name the folder in the config file in place of `orberad plugin add`, then restart the server:
 
 ```toml
 [plugins]
-paths = ["~/src/actl-look-new"]
+paths = ["~/src/orberad-look-new"]
 ```
 
 ### Update, switch off, remove
 
 ```sh
-actl plugin update look-new      # for a plugin added from git
-actl plugin disable look-new     # `actl plugin enable look-new` turns it on again
-actl plugin remove look-new      # keeps your settings; --purge deletes its stored data too
-actl web restart                    # after any of these
+orberad plugin update look-new      # for a plugin added from git
+orberad plugin disable look-new     # `orberad plugin enable look-new` turns it on again
+orberad plugin remove look-new      # keeps your settings; --purge deletes its stored data too
+orberad web restart                    # after any of these
 ```
 
 A checkout named in `[plugins] paths` is updated with `git pull` and removed by taking it out of the
-file. More: [plugins in agentctl-core](https://github.com/Vasissualiyp/agentctl-core/blob/main/docs/plugins.md).
+file. More: [plugins in Orberad](https://github.com/Vasissualiyp/orberad/blob/main/docs/plugins.md).
 
 ## Use it
 
@@ -85,7 +85,7 @@ file. More: [plugins in agentctl-core](https://github.com/Vasissualiyp/agentctl-
    phone. It is shown only while Calm is chosen.
 
 If the look ever breaks the page, open it with `?look=base` at the end of the address: the base
-design shows once, and your choice is kept. `actl plugin disable look-new` switches it off; a page that
+design shows once, and your choice is kept. `orberad plugin disable look-new` switches it off; a page that
 had Calm chosen falls back to the base design.
 
 The pictures show made-up data.
@@ -96,14 +96,14 @@ The plugin has no server settings: nothing in `config.toml` and nothing on the S
 
 | Setting | Where | Default | Meaning |
 | --- | --- | --- | --- |
-| Design | this device (`localStorage` `actl.look`, kept by agentctl-core) | Base | `calm` chooses this look |
-| Turning selection border | this device (`localStorage` `actl.settings.look-new`, key `cyber`) | off | the turning ring around the selected agent |
+| Design | this device (`localStorage` `orberad.look`, kept by Orberad) | Base | `calm` chooses this look |
+| Turning selection border | this device (`localStorage` `orberad.settings.look-new`, key `cyber`) | off | the turning ring around the selected agent |
 
 Both are choices of one browser, as light and dark are. No setting names a command, file or address.
 
 ## Graph sizes
 
-The look draws the graph with these sizes (agentctl-core clamps each to its range):
+The look draws the graph with these sizes (Orberad clamps each to its range):
 
 | Size | Calm | Base |
 | --- | --- | --- |
@@ -133,22 +133,22 @@ choose the look like the owner's: it is a choice of that browser. It bundles no 
 
 ## Development
 
-With agentctl-core installed with its `[dev]` extra (`pip install -e 'agentctl-core[dev]'`) and Node's packages of
-agentctl-core in `node_modules`:
+With Orberad installed with its `[dev]` extra (`pip install -e 'orberad[dev]'`) and Node's packages of
+Orberad in `node_modules`:
 
 ```sh
 python -m pytest                    # unit, contract and browser tests
 scripts/check fast                  # formatting, lint, unit and node tests
 scripts/check e2e tests/e2e         # browser tests (Playwright with Chromium)
-actl plugin check .                 # the tree as the plugin manager sees it
+orberad plugin check .                 # the tree as the plugin manager sees it
 ```
 
 `LOOK_SHOTS=DIR` keeps the pictures that `tests/e2e/test_look.py::test_screens` takes, the look and the base side by
 side. To try it by hand, load the checkout with a home of its own:
 
 ```sh
-ACTL_HOME=$(mktemp -d) PYTHONPATH=src ACTL_CONTRIB=actl_look_new:contributor \
-  actl web serve --fixture --crowd 40
+ORBERAD_HOME=$(mktemp -d) PYTHONPATH=src ORBERAD_CONTRIB=orberad_look_new:contributor \
+  orberad web serve --fixture --crowd 40
 ```
 
 ## Licence

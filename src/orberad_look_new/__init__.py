@@ -5,7 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
-from agentctl_core.kernel.contrib import AssetBundle, Theme
+from orberad.kernel.contrib import AssetBundle, Theme
 
 STATIC = Path(__file__).parent / "static"
 

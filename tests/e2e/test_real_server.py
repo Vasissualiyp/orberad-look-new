@@ -13,13 +13,13 @@ import pytest
 
 pytest.importorskip("playwright.sync_api")
 
-from agentctl_core.testing import browser, plugins, web
+from orberad.testing import browser, plugins, web
 from playwright.sync_api import expect
 
 from e2e.conftest import CHOOSE, ROOT
 
 
-def actl(*args: str) -> str:
+def orberad(*args: str) -> str:
     """The command line, run as a person."""
     done = subprocess.run(
         [sys.executable, "-P", "-c", web.PERSON, *args],
@@ -33,7 +33,7 @@ def actl(*args: str) -> str:
 
 
 def start(folder: Path) -> dict[str, Any]:
-    out = json.loads(actl("new", "--kind", "fake", "--dir", str(folder), "--json"))
+    out = json.loads(orberad("new", "--kind", "fake", "--dir", str(folder), "--json"))
     return out.get("agent") or out.get("card") or out
 
 
@@ -42,11 +42,11 @@ def test_real_agents_are_drawn_in_the_look(
 ) -> None:
     plugins.home_with(ROOT, isolated)
     quiet, asking = start(tmp_path), start(tmp_path)
-    actl("send", asking["ref"], "/ask Go on?|yes|no")
+    orberad("send", asking["ref"], "/ask Go on?|yes|no")
     with web.ServerProcess() as server, browser.browser_page() as page:
         watch = browser.watch_console(page)
         page.add_init_script(CHOOSE)
-        page.add_init_script("localStorage.setItem('actl.view', JSON.stringify('graph'))")
+        page.add_init_script("localStorage.setItem('orberad.view', JSON.stringify('graph'))")
         page.goto(server.pair_link)
         expect(page.locator("html")).to_have_attribute("data-look", "calm")
         nodes = page.locator(".graph-svg .nd")

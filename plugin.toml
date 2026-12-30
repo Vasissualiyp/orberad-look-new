@@ -23,4 +23,4 @@ files = []
 programs = []
 
 [entry]
-python = "actl_look_new:contributor"
+python = "orberad_look_new:contributor"

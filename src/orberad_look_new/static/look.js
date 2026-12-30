@@ -32,7 +32,7 @@ export function register(sdk) {
     graph: GRAPH,
   });
   if (sdk.state.get().ui.look === undefined) {
-    console.warn('look-new: this agentctl-core has no looks (ui.look); nothing changed');
+    console.warn('look-new: this orberad has no looks (ui.look); nothing changed');
     return;
   }
   const on = () => settingsOf(sdk)?.get(OWNER).cyber === true;

@@ -2,13 +2,13 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 
-import { TOKENS } from '../../src/actl_look_new/static/palette.js';
+import { TOKENS } from '../../src/orberad_look_new/static/palette.js';
 
 const read = (name) =>
-  readFileSync(new URL(`../../src/actl_look_new/static/${name}`, import.meta.url), 'utf8').replace(
-    /\/\*[\s\S]*?\*\//g,
-    '',
-  );
+  readFileSync(
+    new URL(`../../src/orberad_look_new/static/${name}`, import.meta.url),
+    'utf8',
+  ).replace(/\/\*[\s\S]*?\*\//g, '');
 
 const FILES = ['look.css', 'graph.css', 'light.css', 'dark.css'];
 const SCOPE = ":root[data-look='calm']";

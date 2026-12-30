@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { TOKENS, contrast, tame } from '../../src/actl_look_new/static/palette.js';
+import { TOKENS, contrast, tame } from '../../src/orberad_look_new/static/palette.js';
 
 const SCHEMES = ['light', 'dark'];
 

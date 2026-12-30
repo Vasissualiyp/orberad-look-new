@@ -13,7 +13,7 @@ import {
   rng,
   segments,
   ticks,
-} from '../../src/actl_look_new/static/cyber.js';
+} from '../../src/orberad_look_new/static/cyber.js';
 
 const REFS = Array.from({ length: 200 }, (_, i) => `box1/agent-${i}`);
 

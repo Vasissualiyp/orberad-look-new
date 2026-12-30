@@ -3,7 +3,7 @@ requires = ["hatchling>=1.25"]
 build-backend = "hatchling.build"
 
 [project]
-name = "actl-look-new"
+name = "orberad-look-new"
 version = "0.1.0"
 description = "A second design for the web app: calmer colours, larger agents, readable names."
 readme = "README.md"
@@ -13,7 +13,7 @@ requires-python = ">=3.11"
 dependencies = []
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/actl_look_new"]
+packages = ["src/orberad_look_new"]
 
 [tool.ruff]
 line-length = 100

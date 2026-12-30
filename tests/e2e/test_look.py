@@ -11,8 +11,8 @@ import pytest
 
 pytest.importorskip("playwright.sync_api")
 
-from agentctl_core.testing import browser
-from agentctl_core.web.fixture import agent_refs
+from orberad.testing import browser
+from orberad.web.fixture import agent_refs
 
 from e2e.conftest import opened, served
 
@@ -64,7 +64,7 @@ WIDTHS = """() => [...document.querySelectorAll('.graph-svg .nd:not(.sub) .core'
 
 
 def show_graph(page: Any) -> None:
-    page.evaluate("() => localStorage.setItem('actl.view', JSON.stringify('graph'))")
+    page.evaluate("() => localStorage.setItem('orberad.view', JSON.stringify('graph'))")
     page.reload()
     page.locator(".graph-svg .nd").first.wait_for()
     page.wait_for_function(STILL, polling=200)
@@ -198,13 +198,13 @@ def test_turning_border_on_a_phone(tmp_path):
         box = page.locator(".more-graph").get_by_label(TOGGLE)
         assert not box.is_checked()
         box.check()
-        kept = page.evaluate("() => localStorage.getItem('actl.settings.look-new')")
+        kept = page.evaluate("() => localStorage.getItem('orberad.settings.look-new')")
         assert kept == '{"cyber":true}'
 
 
 def test_turning_border_stands_still_with_reduced_motion(tmp_path):
     ref = agent_refs()["stream"]
-    keep = """() => localStorage.setItem('actl.settings.look-new', '{"cyber":true}')"""
+    keep = """() => localStorage.setItem('orberad.settings.look-new', '{"cyber":true}')"""
     with served(tmp_path / "home") as server, opened(server, reduced_motion="reduce") as page:
         page.evaluate(keep)
         show_graph(page)
@@ -218,7 +218,7 @@ def test_leaving_with_look_base(tmp_path):
     with served(tmp_path / "home") as server, opened(server) as page:
         page.goto(page.url + "?look=base")
         page.locator("html[data-look='base']").wait_for()
-        assert page.evaluate("() => localStorage.getItem('actl.look')") == "calm"
+        assert page.evaluate("() => localStorage.getItem('orberad.look')") == "calm"
 
 
 def test_design_switch_in_about(tmp_path):

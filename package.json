@@ -1,9 +1,9 @@
 {
-  "name": "actl-look-new-dev",
+  "name": "orberad-look-new-dev",
   "private": true,
   "type": "module",
   "license": "AGPL-3.0-or-later",
-  "description": "Development tools for the browser code of actl-look-new. Nothing here is shipped.",
+  "description": "Development tools for the browser code of orberad-look-new. Nothing here is shipped.",
   "devDependencies": {
     "@eslint/js": "^9.0.0",
     "eslint": "^9.0.0",

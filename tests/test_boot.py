@@ -4,10 +4,10 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from agentctl_core.testing import plugins
+from orberad.testing import plugins
 
 ROOT = Path(__file__).resolve().parent.parent
-STATIC = ROOT / "src" / "actl_look_new" / "static"
+STATIC = ROOT / "src" / "orberad_look_new" / "static"
 
 
 def test_the_plugin_keeps_the_contract():
@@ -33,7 +33,7 @@ def test_nothing_on_the_server_but_the_files_and_the_look():
     """No route, setting, worker or tool: nothing a page or an agent could call, run or read."""
     from types import SimpleNamespace
 
-    from actl_look_new import contributor
+    from orberad_look_new import contributor
 
     named: list[str] = []
     record = SimpleNamespace(contribute=lambda name, _item: named.append(name))
