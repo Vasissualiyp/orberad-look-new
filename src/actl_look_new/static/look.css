@@ -1,0 +1,115 @@
+/* The calm look, outside the graph's drawing: canvas, counts, list and chat. */
+
+:root[data-look='calm'] .graph-svg {
+  background: var(--lk-canvas);
+}
+
+/* -- counts are neutral; only people waiting in the inbox are coloured */
+
+:root[data-look='calm'] .rail-count {
+  background: var(--surface-2);
+  box-shadow: 0 0 0 1px var(--border-control);
+  color: var(--text);
+}
+
+:root[data-look='calm'] .nav-item[data-page='inbox'] .rail-count {
+  background: var(--w-needs_permission);
+  box-shadow: none;
+  color: var(--on-accent);
+}
+
+/* a phone's badges are painted with these two tokens */
+:root[data-look='calm'] .ribbon-slot[data-slot='fleet'] > span {
+  --accent: var(--surface-2);
+  --on-accent: var(--text);
+}
+
+:root[data-look='calm'] .ribbon-slot[data-slot='inbox'] > span {
+  --accent: var(--w-needs_permission);
+}
+
+/* -- identity colours (groups, projects, machines), tamed to one lightness and chroma */
+
+:root[data-look='calm'] :is(.sec, .graph-svg .gc, .graph-svg .pj) {
+  --lk-g: var(--g, transparent);
+}
+
+:root[data-look='calm'] .graph-svg :is(.nd, .pj) {
+  --lk-host: var(--host, var(--muted));
+}
+
+/* chroma is capped, and none is given to a colour that is all but grey */
+@supports (color: oklch(from red l clamp(0, c, 1) h)) {
+  :root[data-look='calm'] :is(.sec, .graph-svg .gc, .graph-svg .pj) {
+    --lk-g: oklch(
+      from var(--g, transparent) var(--lk-tame-l) clamp(0, (c - 0.03) * 1000, var(--lk-tame-c)) h
+    );
+  }
+
+  :root[data-look='calm'] .graph-svg :is(.nd, .pj) {
+    --lk-host: oklch(
+      from var(--host, var(--muted)) var(--lk-tame-l) clamp(0, (c - 0.03) * 1000, var(--lk-tame-c))
+        h
+    );
+  }
+}
+
+/* -- group headers, in the same hue as the graph's circle */
+
+:root[data-look='calm'] .sec {
+  box-shadow: inset 3px 0 0 var(--lk-g);
+}
+
+:root[data-look='calm'] .sec-swatch {
+  background: var(--lk-g);
+}
+
+/* -- cards: a state word is coloured only when it asks for something */
+
+:root[data-look='calm']
+  .card:not(
+    [data-word='needs_permission'],
+    [data-word='waiting_input'],
+    [data-word='error'],
+    [data-word='limited']
+  )
+  .card-meta {
+  --word: var(--muted);
+}
+
+:root[data-look='calm']
+  .card:is([data-word='needs_permission'], [data-word='waiting_input'], [data-word='error']) {
+  background: color-mix(in srgb, var(--word) 8%, var(--surface));
+  box-shadow: inset 3px 0 0 var(--word);
+}
+
+:root[data-look='calm']
+  .card:is(
+    [data-word='needs_permission'],
+    [data-word='waiting_input'],
+    [data-word='error']
+  )[aria-current='page'],
+:root[data-look='calm']
+  .card-row[data-picked]
+  .card:is([data-word='needs_permission'], [data-word='waiting_input'], [data-word='error']) {
+  /* a ring, not a darker ground: the quiet text stays readable on the tint */
+  box-shadow:
+    inset 3px 0 0 var(--word),
+    inset 0 0 0 1px var(--accent);
+}
+
+/* -- the chat's header: the switches are neutral, the state stays coloured */
+
+:root[data-look='calm'] .chat-head [role='tab'] {
+  color: var(--muted);
+}
+
+:root[data-look='calm'] .chat-head [role='tab'][aria-selected='true'] {
+  background: var(--surface-2);
+  color: var(--text);
+  font-weight: 600;
+}
+
+:root[data-look='calm'] .chat-head [data-slot='model'] button {
+  color: var(--text);
+}

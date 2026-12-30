@@ -1,0 +1,10 @@
+/* The tokens of the calm look on a light page. palette.js holds the same values. */
+:root[data-look='calm'] {
+  --lk-canvas: #ffffff;
+  --lk-node: #ffffff;
+  --lk-ring: #2b3347;
+  --lk-label: #3a4256;
+  --lk-halo: #fafbfd;
+  --lk-tame-l: 0.55;
+  --lk-tame-c: 0.13;
+}

@@ -1,0 +1,195 @@
+/* The calm map: agents are neutral, and only those that need a person are strongly coloured. */
+
+:root[data-look='calm'] .graph-svg .gc .disc {
+  fill: color-mix(in srgb, var(--lk-g) 6%, transparent);
+  fill-opacity: 1;
+  stroke: color-mix(in srgb, var(--lk-g) 45%, transparent);
+  stroke-width: 1px;
+}
+
+:root[data-look='calm'] .graph-svg .gc[data-gid='__none'] .disc {
+  fill: transparent;
+  stroke: color-mix(in srgb, var(--muted) 70%, transparent);
+}
+
+:root[data-look='calm'] .graph-svg .gc.dim .disc {
+  fill-opacity: 0.3;
+}
+
+:root[data-look='calm'] .graph-svg .link {
+  stroke: var(--lk-ring);
+  opacity: 0.35;
+}
+
+:root[data-look='calm'] .graph-svg .link.dim {
+  opacity: 0.1;
+}
+
+/* -- agents: a quiet disc with an edge, so that a white one is seen on white */
+
+/* :where keeps this weaker than the tints of the states below */
+:root[data-look='calm'] .graph-svg :where(.nd, .pj.master) .core {
+  fill: var(--lk-node);
+  fill-opacity: 1;
+  stroke: color-mix(in srgb, var(--lk-ring) 45%, var(--lk-node));
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}
+
+:root[data-look='calm'] .graph-svg .pj:not(.master) .core {
+  fill: var(--lk-node);
+  stroke: var(--lk-g);
+}
+
+:root[data-look='calm'] .graph-svg .kind {
+  fill: var(--lk-host);
+}
+
+:root[data-look='calm'] .graph-svg .w-idle .kind {
+  fill: var(--muted);
+}
+
+/* -- states. Ring widths are in screen pixels, so that they hold at any zoom. */
+
+:root[data-look='calm'] .graph-svg :is(.nd, .pj) .ring {
+  vector-effect: non-scaling-stroke;
+}
+
+/* at work: neutral and softened, so that it does not compete with what waits for a person */
+:root[data-look='calm'] .graph-svg :is(.w-working, .w-background) .ring {
+  stroke: var(--lk-ring);
+  stroke-width: 1.5px;
+  stroke-opacity: 0.65;
+}
+
+:root[data-look='calm'] .graph-svg .w-background .ring {
+  stroke-width: 1px;
+}
+
+:root[data-look='calm'] .graph-svg :is(.w-needs_permission, .w-waiting_input) .ring {
+  stroke-width: 3px;
+}
+
+:root[data-look='calm'] .graph-svg :is(.w-needs_permission, .w-waiting_input) .core {
+  fill: color-mix(in srgb, var(--w) 28%, var(--lk-node));
+  stroke: var(--w);
+}
+
+:root[data-look='calm'] .graph-svg .w-done .ring {
+  stroke-width: 2.5px;
+}
+
+:root[data-look='calm'] .graph-svg .w-done:not(.seen) .core {
+  fill: color-mix(in srgb, var(--w) 16%, var(--lk-node));
+}
+
+:root[data-look='calm'] .graph-svg .seen .ring {
+  stroke-opacity: 0.4;
+}
+
+:root[data-look='calm'] .graph-svg .seen .hollow {
+  fill: color-mix(in srgb, var(--w-done) 35%, var(--lk-node));
+}
+
+:root[data-look='calm'] .graph-svg .w-dead .ring {
+  stroke: var(--w-dead);
+  stroke-width: 1px;
+  stroke-dasharray: 3 3;
+}
+
+:root[data-look='calm'] .graph-svg .w-dead :is(.core, .ring, .badge) {
+  opacity: 0.55;
+}
+
+/* a machine that is down: each agent as it was last seen, faded */
+:root[data-look='calm'] .graph-svg .stale .ring {
+  stroke: var(--w, transparent);
+}
+
+:root[data-look='calm'] .graph-svg .stale :is(.core, .ring, .badge) {
+  opacity: 0.6;
+}
+
+:root[data-look='calm'] .graph-svg :is(.w-dead, .w-limited) .badge {
+  fill: var(--lk-node);
+}
+
+/* -- names */
+
+:root[data-look='calm'] .graph-svg :is(.name, .project-name, .circle-name) {
+  fill: var(--lk-label);
+  stroke: var(--lk-halo);
+  stroke-width: 0.28em;
+}
+
+:root[data-look='calm'] .graph-svg :is(.w-needs_permission, .w-waiting_input) .name {
+  fill: var(--text);
+  font-weight: 650;
+}
+
+:root[data-look='calm'] .graph-svg :is(.w-idle, .w-dead, .seen, .stale) .name {
+  fill: var(--muted);
+}
+
+/* -- the turning border of the selected agent; its shapes come from cyber.js */
+
+/* the border stands for the base's halo, but never for the ring of keyboard focus */
+:root[data-look='calm'] .graph-svg:has(.cyb) .sel:not(:focus-visible) .halo {
+  stroke: transparent;
+}
+
+:root[data-look='calm'] .cyb {
+  pointer-events: none;
+}
+
+:root[data-look='calm'] .cyb :is(path, circle) {
+  fill: none;
+  stroke: var(--accent);
+  stroke-opacity: 0.7;
+}
+
+:root[data-look='calm'] .cyb .cyb-box {
+  stroke: none;
+}
+
+:root[data-look='calm'] .cyb .cyb-head {
+  stroke-opacity: 1;
+}
+
+:root[data-look='calm'] .cyb .cyb-dot {
+  fill: var(--accent);
+  stroke: none;
+}
+
+/* a faint band under the layers, in units of the node's radius */
+:root[data-look='calm'] .cyb .cyb-wash {
+  stroke-opacity: 0.1;
+  stroke-width: 0.5px;
+}
+
+/* the layers turn about the node's centre, which is the origin, not about their own bounds */
+:root[data-look='calm'] .cyb :is(.cyb-a, .cyb-b, .cyb-c) {
+  animation: cyb-turn 24s linear infinite;
+  transform-box: view-box;
+  transform-origin: 0 0;
+}
+
+:root[data-look='calm'] .cyb .cyb-b {
+  animation-duration: 36s;
+}
+
+:root[data-look='calm'] .cyb .cyb-c {
+  animation-duration: 18s;
+}
+
+@keyframes cyb-turn {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-look='calm'] .cyb :is(.cyb-a, .cyb-b, .cyb-c) {
+    animation: none;
+  }
+}

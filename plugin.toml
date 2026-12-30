@@ -1,0 +1,26 @@
+manifest = 1
+id = "look-new"
+name = "New look"
+version = "0.1.0"
+description = "A second design for the web app: calmer colours, larger agents, readable names."
+license = "AGPL-3.0-or-later"
+
+[requires]
+core = ">=1.12,<2"
+
+[optional]
+
+[python]
+dependencies = []
+
+[system]
+commands = []
+services = []
+
+[uses]
+network = []
+files = []
+programs = []
+
+[entry]
+python = "actl_look_new:contributor"
